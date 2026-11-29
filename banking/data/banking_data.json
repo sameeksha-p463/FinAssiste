@@ -1,0 +1,140 @@
+{
+    "banking_services": [
+        {
+            "service": "Savings Account",
+            "intent": "account_opening",
+            "description": "A savings account is designed for individuals to save money and perform regular banking transactions.",
+            "features": [
+                "Deposits and withdrawals",
+                "Digital banking",
+                "ATM access",
+                "UPI payments"
+            ],
+            "documents": [
+                "Identity proof",
+                "Address proof",
+                "PAN",
+                "KYC documents"
+            ]
+        },
+        {
+            "service": "Current Account",
+            "intent": "account_opening",
+            "description": "A current account is generally used for frequent business transactions.",
+            "features": [
+                "Frequent transactions",
+                "Business banking",
+                "Digital banking"
+            ]
+        },
+        {
+            "service": "Fixed Deposit",
+            "intent": "fd",
+            "description": "A fixed deposit allows money to be deposited for a fixed period at a predetermined interest rate.",
+            "features": [
+                "Fixed tenure",
+                "Predetermined interest rate",
+                "Interest earnings"
+            ]
+        },
+        {
+            "service": "Recurring Deposit",
+            "intent": "rd",
+            "description": "A recurring deposit allows customers to deposit a fixed amount regularly for a chosen period.",
+            "features": [
+                "Regular deposits",
+                "Fixed tenure",
+                "Interest earnings"
+            ]
+        },
+        {
+            "service": "SIP",
+            "intent": "sip",
+            "description": "A Systematic Investment Plan allows an investor to invest a fixed amount periodically in a mutual fund.",
+            "features": [
+                "Regular investment",
+                "Monthly contribution",
+                "Long-term investing"
+            ]
+        },
+        {
+            "service": "Personal Loan",
+            "intent": "personal_loan",
+            "description": "A personal loan is generally an unsecured loan that can be used for eligible personal financial needs.",
+            "features": [
+                "Usually unsecured",
+                "Fixed repayment schedule",
+                "EMI repayment"
+            ]
+        },
+        {
+            "service": "Home Loan",
+            "intent": "home_loan",
+            "description": "A home loan can be used for eligible purposes such as purchasing or constructing a residential property.",
+            "features": [
+                "Property financing",
+                "Longer repayment tenure",
+                "EMI repayment"
+            ]
+        },
+        {
+            "service": "Car Loan",
+            "intent": "car_loan",
+            "description": "A car loan can be used to finance an eligible vehicle purchase.",
+            "features": [
+                "Vehicle financing",
+                "EMI repayment"
+            ]
+        },
+        {
+            "service": "Insurance",
+            "intent": "insurance",
+            "description": "Insurance provides financial protection against specified risks according to the policy terms.",
+            "features": [
+                "Risk protection",
+                "Policy coverage",
+                "Premium payments"
+            ]
+        },
+        {
+            "service": "Credit Card",
+            "intent": "cards",
+            "description": "A credit card provides a line of credit that can be used for eligible purchases and payments.",
+            "features": [
+                "Card payments",
+                "Credit facility",
+                "Digital transactions"
+            ]
+        },
+        {
+            "service": "Debit Card",
+            "intent": "cards",
+            "description": "A debit card allows eligible transactions using funds available in the linked bank account.",
+            "features": [
+                "ATM withdrawals",
+                "Card payments",
+                "Online transactions"
+            ]
+        },
+        {
+            "service": "KYC",
+            "intent": "kyc",
+            "description": "KYC means Know Your Customer. Banks use KYC procedures to verify customer identity and required information."
+        },
+        {
+            "service": "UPI",
+            "intent": "upi",
+            "description": "UPI enables eligible instant digital payments and bank-account transfers through supported applications."
+        },
+        {
+            "service": "ATM",
+            "intent": "atm",
+            "description": "An ATM allows eligible customers to perform services such as cash withdrawal and balance enquiry."
+        },
+        {
+            "service": "Cheque",
+            "intent": "cheque",
+            "description": "Cheque services allow customers to issue or deposit cheques according to applicable banking procedures."
+        }
+    ]
+}

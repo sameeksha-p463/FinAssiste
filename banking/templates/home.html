@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinAssist AI — Smart Banking Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f4f7fc;
+            --white: #ffffff;
+            --panel: #ffffff;
+            --border: #e5eaf3;
+
+            --text: #182338;
+            --muted: #748099;
+
+            --blue: #4f63e7;
+            --blue-dark: #4052d5;
+            --purple: #8757e8;
+            --cyan: #20b8d6;
+
+            --green: #20a968;
+            --shadow: 0 12px 35px rgba(36, 52, 86, .08);
+        }
+
+        body {
+            font-family:
+                Inter,
+                ui-sans-serif,
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 0%,
+                    rgba(79, 99, 231, .08),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 95% 10%,
+                    rgba(135, 87, 232, .07),
+                    transparent 28%
+                ),
+                var(--bg);
+
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        /* =========================
+           APP
+        ========================== */
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================== */
+
+        .sidebar {
+            width: 265px;
+            background: rgba(255,255,255,.92);
+            border-right: 1px solid var(--border);
+
+            padding: 22px 15px;
+
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+
+            z-index: 20;
+
+            display: flex;
+            flex-direction: column;
+
+            box-shadow: 5px 0 25px rgba(35,50,80,.025);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 4px 10px 28px;
+        }
+
+        .brand-logo {
+            width: 43px;
+            height: 43px;
+
+            border-radius: 13px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5266e9,
+                    #8859e9
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            font-size: 22px;
+
+            box-shadow:
+                0 9px 25px rgba(79,99,231,.22);
+        }
+
+        .brand-text h2 {
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -.4px;
+        }
+
+        .brand-text span {
+            color: #8993a8;
+            font-size: 10px;
+        }
+
+        .section-title {
+            color: #9aa4b7;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+
+            padding: 10px 12px;
+
+            margin-top: 3px;
+        }
+
+        .side-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            padding: 10px 12px;
+
+            border-radius: 11px;
+
+            color: #65718a;
+
+            cursor: pointer;
+
+            margin: 2px 0;
+
+            transition: .25s ease;
+
+            font-size: 12px;
+        }
+
+        .side-item:hover {
+            background: #f2f5fc;
+            color: var(--text);
+            transform: translateX(2px);
+        }
+
+        .side-icon {
+            width: 32px;
+            height: 32px;
+
+            border-radius: 9px;
+
+            background: #f1f4fa;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 15px;
+        }
+
+        .side-item.active {
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(79,99,231,.10),
+                    rgba(135,87,232,.07)
+                );
+
+            color: var(--blue);
+
+            border: 1px solid rgba(79,99,231,.10);
+        }
+
+        .side-item.active .side-icon {
+            background: rgba(79,99,231,.11);
+        }
+
+        /* =========================
+           FREE CARD
+        ========================== */
+
+        .free-card {
+            margin-top: auto;
+
+            padding: 16px;
+
+            border-radius: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #f1f4ff,
+                    #faf7ff
+                );
+
+            border: 1px solid #e5e9fb;
+        }
+
+        .free-card .sparkle {
+            font-size: 20px;
+            margin-bottom: 7px;
+        }
+
+        .free-card h4 {
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .free-card p {
+            color: #7d879d;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            margin-top: 11px;
+
+            font-size: 9px;
+            color: #78849a;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+
+            background: #25b96d;
+
+            border-radius: 50%;
+
+            box-shadow: 0 0 8px rgba(37,185,109,.4);
+        }
+
+        /* =========================
+           MAIN
+        ========================== */
+
+        .main {
+            margin-left: 265px;
+
+            width: calc(100% - 265px);
+
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================
+           TOP BAR
+        ========================== */
+
+        .topbar {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 34px;
+
+            border-bottom: 1px solid var(--border);
+
+            background:
+                rgba(255,255,255,.82);
+
+            backdrop-filter: blur(18px);
+
+            position: sticky;
+            top: 0;
+
+            z-index: 10;
+        }
+
+        .top-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-title .online {
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: #20b46a;
+
+            box-shadow:
+                0 0 9px rgba(32,180,106,.45);
+        }
+
+        .top-title h3 {
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .top-title p {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        /* =========================
+           LANGUAGE SELECTOR
+        ========================== */
+
+        .language-selector {
+            position: relative;
+        }
+
+        .language-button {
+            height: 38px;
+
+            padding: 0 13px;
+
+            border-radius: 10px;
+
+            border: 1px solid var(--border);
+
+            background: white;
+
+            color: #526079;
+
+            cursor: pointer;
+
+            font-size: 11px;
+            font-weight: 650;
+
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            transition: .2s;
+        }
+
+        .language-button:hover {
+            border-color: #cfd6e6;
+            background: #fafbfe;
+        }
+
+        .language-menu {
+            position: absolute;
+
+            top: 46px;
+            right: 0;
+
+            width: 175px;
+
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-radius: 13px;
+
+            padding: 7px;
+
+            box-shadow:
+                0 15px 40px rgba(31,45,76,.13);
+
+            display: none;
+
+            z-index: 100;
+        }
+
+        .language-menu.show {
+            display: block;
+            animation: menuIn .18s ease;
+        }
+
+        @keyframes menuIn {
+            from {
+                opacity: 0;
+                transform: translateY(-5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+
+            padding: 9px 10px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-size: 11px;
+
+            color: #5e6a82;
+        }
+
+        .language-option:hover {
+            background: #f3f5fb;
+            color: var(--text);
+        }
+
+        .language-option.selected {
+            background: #f0f3ff;
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        .top-button {
+            width: 37px;
+            height: 37px;
+
+            border-radius: 10px;
+
+            border: 1px solid var(--border);
+
+            background: white;
+
+            color: #68748c;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+            transition: .2s;
+        }
+
+        .top-button:hover {
+            background: #f6f8fc;
+            color: var(--text);
+        }
+
+        /* =========================
+           CHAT AREA
+        ========================== */
+
+        .chat-area {
+            flex: 1;
+
+            width: 100%;
+
+            max-width: 1080px;
+
+            margin: auto;
+
+            padding: 40px 35px 22px;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =========================
+           WELCOME
+        ========================== */
+
+        .welcome {
+            text-align: center;
+
+            padding: 14px 0 28px;
+
+            animation: fadeUp .55s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ai-orb {
+            width: 82px;
+            height: 82px;
+
+            margin: auto;
+
+            border-radius: 25px;
+
+            padding: 2px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #5267e8,
+                    #895ae8,
+                    #27b9d5
+                );
+
+            box-shadow:
+                0 13px 35px rgba(79,99,231,.17);
+
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%,100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .ai-orb-inner {
+            width: 100%;
+            height: 100%;
+
+            border-radius: 23px;
+
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 36px;
+        }
+
+        .welcome h1 {
+            margin-top: 20px;
+
+            font-size:
+                clamp(28px,4vw,42px);
+
+            letter-spacing: -1.5px;
+
+            font-weight: 850;
+        }
+
+        .gradient-text {
+            background:
+                linear-gradient(
+                    90deg,
+                    #5368e8,
+                    #8758df,
+                    #1daac8
+                );
+
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            color: transparent;
+        }
+
+        .welcome p {
+            max-width: 600px;
+
+            margin: 10px auto 0;
+
+            color: #7a859b;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+        }
+
+        /* =========================
+           QUICK CARDS
+        ========================== */
+
+        .quick-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+        .quick-card {
+            text-align: left;
+
+            padding: 16px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(255,255,255,.88);
+
+            border: 1px solid var(--border);
+
+            cursor: pointer;
+
+            transition: .28s ease;
+
+            box-shadow:
+                0 5px 20px rgba(38,52,82,.035);
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .quick-card:hover {
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(79,99,231,.25);
+
+            box-shadow:
+                0 14px 30px rgba(38,52,82,.09);
+        }
+
+        .quick-icon {
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background: #f1f4ff;
+
+            font-size: 18px;
+
+            margin-bottom: 10px;
+        }
+
+        .quick-card h4 {
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .quick-card p {
+            font-size: 9px;
+
+            color: #8490a5;
+
+            line-height: 1.45;
+        }
+
+        /* =========================
+           MESSAGES
+        ========================== */
+
+        #messages {
+            display: none;
+
+            flex-direction: column;
+
+            gap: 19px;
+
+            padding-bottom: 20px;
+        }
+
+        .message {
+            display: flex;
+
+            gap: 10px;
+
+            animation:
+                messageIn .3s ease;
+        }
+
+        @keyframes messageIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+
+            flex-shrink: 0;
+
+            border-radius: 11px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 17px;
+        }
+
+        .bot .avatar {
+            background:
+                linear-gradient(
+                    135deg,
+                    #5367e8,
+                    #895ae7
+                );
+
+            color: white;
+
+            box-shadow:
+                0 7px 18px rgba(79,99,231,.16);
+        }
+
+        .user .avatar {
+            background: #e9edf5;
+        }
+
+        .bubble {
+            max-width:
+                min(720px, 82%);
+
+            padding: 14px 16px;
+
+            border-radius: 16px;
+
+            line-height: 1.65;
+
+            font-size: 12px;
+        }
+
+        .bot .bubble {
+            background: white;
+
+            border: 1px solid var(--border);
+
+            border-top-left-radius: 5px;
+
+            color: #45516a;
+
+            box-shadow:
+                0 5px 20px rgba(38,52,82,.04);
+        }
+
+        .user .bubble {
+            background:
+                linear-gradient(
+                    135deg,
+                    #586ce8,
+                    #7956db
+                );
+
+            border-bottom-right-radius: 5px;
+
+            color: white;
+
+            box-shadow:
+                0 8px 22px rgba(79,99,231,.16);
+        }
+
+        .meta {
+            font-size: 8px;
+
+            color: #929cb0;
+
+            margin-top: 6px;
+        }
+
+        .user .meta {
+            text-align: right;
+        }
+
+        /* =========================
+           RESULT CARD
+        ========================== */
+
+        .result-card {
+            margin-top: 13px;
+
+            border-radius: 14px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #f4f7ff,
+                    #fbf9ff
+                );
+
+            border:
+                1px solid #e2e7f5;
+
+            padding: 14px;
+        }
+
+        .result-title {
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            font-weight: 750;
+
+            font-size: 11px;
+
+            margin-bottom: 11px;
+
+            color: #46536d;
+        }
+
+        .result-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2,1fr);
+
+            gap: 8px;
+        }
+
+        .result-item {
+            padding: 10px;
+
+            border-radius: 9px;
+
+            background:
+                rgba(255,255,255,.75);
+
+            border: 1px solid #edf0f7;
+        }
+
+        .result-item span {
+            display: block;
+
+            color: #8b96aa;
+
+            font-size: 8px;
+
+            margin-bottom: 4px;
+        }
+
+        .result-item strong {
+            font-size: 12px;
+
+            color: #39465e;
+        }
+
+        .afford {
+            margin-top: 10px;
+
+            padding: 9px;
+
+            border-radius: 9px;
+
+            background: #ecfaf3;
+
+            color: #238457;
+
+            font-size: 10px;
+        }
+
+        /* =========================
+           TYPING
+        ========================== */
+
+        .typing {
+            display: none;
+
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 13px;
+        }
+
+        .typing-bubble {
+            padding: 12px 16px;
+
+            border: 1px solid var(--border);
+
+            background: white;
+
+            border-radius: 15px;
+
+            box-shadow:
+                0 5px 20px rgba(38,52,82,.04);
+        }
+
+        .dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .dots span {
+            width: 5px;
+            height: 5px;
+
+            border-radius: 50%;
+
+            background: #7f8aa0;
+
+            animation:
+                dot 1.2s infinite;
+        }
+
+        .dots span:nth-child(2) {
+            animation-delay: .15s;
+        }
+
+        .dots span:nth-child(3) {
+            animation-delay: .3s;
+        }
+
+        @keyframes dot {
+            0%,80%,100% {
+                transform: translateY(0);
+                opacity: .4;
+            }
+
+            40% {
+                transform: translateY(-4px);
+                opacity: 1;
+            }
+        }
+
+        /* =========================
+           INPUT
+        ========================== */
+
+        .input-section {
+            max-width: 850px;
+
+            width: 100%;
+
+            margin: auto;
+
+            padding-top: 10px;
+        }
+
+        .input-box {
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 6px;
+
+            background: white;
+
+            border:
+                1px solid #dfe5f0;
+
+            border-radius: 17px;
+
+            box-shadow:
+                0 10px 30px rgba(38,52,82,.07);
+        }
+
+        .input-box:focus-within {
+            border-color:
+                rgba(79,99,231,.4);
+
+            box-shadow:
+                0 10px 35px rgba(79,99,231,.10);
+        }
+
+        #questionInput {
+            flex: 1;
+
+            border: none;
+
+            outline: none;
+
+            background: transparent;
+
+            color: #27334a;
+
+            padding: 12px 13px;
+
+            font-size: 12px;
+
+            min-width: 0;
+        }
+
+        #questionInput::placeholder {
+            color: #a1aabc;
+        }
+
+        .send-button {
+            width: 43px;
+            height: 43px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #566ae8,
+                    #8257df
+                );
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            transition: .25s;
+
+            box-shadow:
+                0 7px 18px rgba(79,99,231,.2);
+        }
+
+        .send-button:hover {
+            transform: scale(1.05);
+
+            box-shadow:
+                0 9px 25px rgba(79,99,231,.3);
+        }
+
+        .send-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* =========================
+           LANGUAGE CHIPS
+        ========================== */
+
+        .languages {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 6px;
+
+            margin-top: 11px;
+
+            flex-wrap: wrap;
+        }
+
+        .language-chip {
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            border:
+                1px solid #e4e8f0;
+
+            background: white;
+
+            color: #7c879c;
+
+            font-size: 8px;
+        }
+
+        .input-hint {
+            text-align: center;
+
+            color: #a1a9b8;
+
+            font-size: 8px;
+
+            margin-top: 8px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================== */
+
+        .mobile-menu {
+            display: none;
+        }
+
+        @media(max-width:900px) {
+
+            .sidebar {
+                transform:
+                    translateX(-100%);
+
+                transition: .3s;
+            }
+
+            .sidebar.open {
+                transform:
+                    translateX(0);
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .topbar {
+                padding: 0 17px;
+            }
+
+            .chat-area {
+                padding:
+                    28px 17px 18px;
+            }
+
+            .quick-grid {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:550px) {
+
+            .quick-grid {
+                grid-template-columns:
+                    1fr 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 29px;
+            }
+
+            .welcome p {
+                font-size: 11px;
+            }
+
+            .bubble {
+                max-width: 88%;
+                font-size: 11px;
+            }
+
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .top-title p {
+                display: none;
+            }
+
+            .ai-orb {
+                width: 72px;
+                height: 72px;
+            }
+
+            .ai-orb-inner {
+                font-size: 31px;
+            }
+
+            .language-button {
+                padding: 0 9px;
+            }
+
+            .top-actions {
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                ✦
+            </div>
+
+            <div class="brand-text">
+                <h2>FinAssist AI</h2>
+                <span>Smart Banking Intelligence</span>
+            </div>
+
+        </div>
+
+
+        <div class="section-title">
+            Banking
+        </div>
+
+
+        <div
+            class="side-item active"
+            onclick="quickAsk('I want to buy a house')"
+        >
+            <div class="side-icon">
+                🏠
+            </div>
+
+            <span>Home Loan</span>
+        </div>
+
+
+        <div
+            class="side-item"
+            onclick="quickAsk('I need a personal loan')"
+        >
+            <div class="side-icon">
+                💳
+            </div>
+
+            <span>Personal Loan</span>
+        </div>
+
+
+        <div
+            class="side-item"
+            onclick="quickAsk('I want to invest 5000 per month in SIP')"
+        >
+            <div class="side-icon">
+                📈
+            </div>
+
+            <span>Investment & SIP</span>
+        </div>
+
+
+        <div
+            class="side-item"
+            onclick="quickAsk('I want to open a savings account')"
+        >
+            <div class="side-icon">
+                🏦
+            </div>
+
+            <span>Accounts</span>
+        </div>
+
+
+        <div
+            class="side-item"
+            onclick="quickAsk('What documents are needed for KYC?')"
+        >
+            <div class="side-icon">
+                🪪
+            </div>
+
+            <span>KYC</span>
+        </div>
+
+
+        <div
+            class="side-item"
+            onclick="quickAsk('How does UPI work?')"
+        >
+            <div class="side-icon">
+                📲
+            </div>
+
+            <span>UPI</span>
+        </div>
+
+
+        <div class="section-title">
+            More Services
+        </div>
+
+
+        <div
+            class="side-item"
+            onclick="quickAsk('Tell me about fixed deposit')"
+        >
+            <div class="side-icon">
+                💰
+            </div>
+
+            <span>Fixed Deposit</span>
+        </div>
+
+
+        <div
+            class="side-item"
+            onclick="quickAsk('Tell me about insurance')"
+        >
+            <div class="side-icon">
+                🛡️
+            </div>
+
+            <span>Insurance</span>
+        </div>
+
+
+        <div
+            class="side-item"
+            onclick="quickAsk('I want a car loan')"
+        >
+            <div class="side-icon">
+                🚗
+            </div>
+
+            <span>Car Loan</span>
+        </div>
+
+
+        <div class="free-card">
+
+            <div class="sparkle">
+                ✨
+            </div>
+
+            <h4>
+                Free AI Banking Assistant
+            </h4>
+
+            <p>
+                Ask financial questions in English,
+                Hindi, Kannada, Tamil and more.
+            </p>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                AI system online
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="main">
+
+
+        <!-- =========================
+             TOP BAR
+        ========================== -->
+
+        <header class="topbar">
+
+            <div class="top-title">
+
+                <button
+                    class="top-button mobile-menu"
+                    onclick="toggleSidebar()"
+                >
+                    ☰
+                </button>
+
+                <span class="online"></span>
+
+                <div>
+
+                    <h3>
+                        FinAssist AI
+                    </h3>
+
+                    <p>
+                        AI Banking & Financial Decision Engine
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="top-actions">
+
+
+                <!-- LANGUAGE -->
+
+                <div class="language-selector">
+
+                    <button
+                        class="language-button"
+                        onclick="toggleLanguageMenu()"
+                    >
+
+                        <span id="languageFlag">
+                            🌐
+                        </span>
+
+                        <span id="languageName">
+                            English
+                        </span>
+
+                        <span>
+                            ▾
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        class="language-menu"
+                        id="languageMenu"
+                    >
+
+                        <div
+                            class="language-option selected"
+                            onclick="selectLanguage('english','🇬🇧','English')"
+                        >
+                            🇬🇧
+                            English
+                        </div>
+
+
+                        <div
+                            class="language-option"
+                            onclick="selectLanguage('hindi','🇮🇳','हिंदी')"
+                        >
+                            🇮🇳
+                            हिंदी
+                        </div>
+
+
+                        <div
+                            class="language-option"
+                            onclick="selectLanguage('kannada','🟡','ಕನ್ನಡ')"
+                        >
+                            🟡
+                            ಕನ್ನಡ
+                        </div>
+
+
+                        <div
+                            class="language-option"
+                            onclick="selectLanguage('tamil','🔴','தமிழ்')"
+                        >
+                            🔴
+                            தமிழ்
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- NEW CHAT -->
+
+                <button
+                    class="top-button"
+                    onclick="newChat()"
+                    title="New chat"
+                >
+                    ＋
+                </button>
+
+
+                <!-- HELP -->
+
+                <button
+                    class="top-button"
+                    onclick="showHelp()"
+                    title="Help"
+                >
+                    ?
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =========================
+             CHAT
+        ========================== -->
+
+        <section class="chat-area">
+
+
+            <!-- WELCOME -->
+
+            <div
+                class="welcome"
+                id="welcome"
+            >
+
+                <div class="ai-orb">
+
+                    <div class="ai-orb-inner">
+                        🤖
+                    </div>
+
+                </div>
+
+
+                <h1>
+
+                    Your money,
+                    <span class="gradient-text">
+                        smarter.
+                    </span>
+
+                </h1>
+
+
+                <p>
+
+                    Ask me anything about banking,
+                    loans, investments, insurance,
+                    KYC and financial planning.
+
+                    I'll help you understand it.
+
+                </p>
+
+
+                <!-- QUICK CARDS -->
+
+                <div class="quick-grid">
+
+
+                    <div
+                        class="quick-card"
+                        onclick="quickAsk('I earn 70000 a month and want to buy a 35 lakh house. Can I afford it?')"
+                    >
+
+                        <div class="quick-icon">
+                            🏠
+                        </div>
+
+                        <h4>
+                            Home affordability
+                        </h4>
+
+                        <p>
+                            Calculate estimated home loan EMI
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="quick-card"
+                        onclick="quickAsk('I want to invest 5000 per month in SIP')"
+                    >
+
+                        <div class="quick-icon">
+                            📊
+                        </div>
+
+                        <h4>
+                            SIP Calculator
+                        </h4>
+
+                        <p>
+                            Estimate future investment value
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="quick-card"
+                        onclick="quickAsk('I want to put 100000 in fixed deposit')"
+                    >
+
+                        <div class="quick-icon">
+                            💰
+                        </div>
+
+                        <h4>
+                            Fixed Deposit
+                        </h4>
+
+                        <p>
+                            Understand FD returns
+                        </p>
+
+                    </div>
+
+
+                    <div
+                        class="quick-card"
+                        onclick="quickAsk('What documents are required for KYC?')"
+                    >
+
+                        <div class="quick-icon">
+                            🪪
+                        </div>
+
+                        <h4>
+                            KYC Help
+                        </h4>
+
+                        <p>
+                            Learn about KYC requirements
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGES -->
+
+            <div id="messages"></div>
+
+
+            <!-- TYPING -->
+
+            <div
+                class="typing"
+                id="typing"
+            >
+
+                <div class="avatar">
+                    🤖
+                </div>
+
+                <div class="typing-bubble">
+
+                    <div class="dots">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INPUT -->
+
+            <div class="input-section">
+
+                <div class="input-box">
+
+                    <input
+                        type="text"
+                        id="questionInput"
+                        placeholder="Ask FinAssist anything..."
+                        autocomplete="off"
+                    >
+
+
+                    <button
+                        class="send-button"
+                        id="sendButton"
+                        onclick="askQuestion()"
+                    >
+                        ↑
+                    </button>
+
+                </div>
+
+
+                <div class="languages">
+
+                    <span class="language-chip">
+                        🇬🇧 English
+                    </span>
+
+                    <span class="language-chip">
+                        🇮🇳 हिंदी
+                    </span>
+
+                    <span class="language-chip">
+                        🟡 ಕನ್ನಡ
+                    </span>
+
+                    <span class="language-chip">
+                        🔴 தமிழ்
+                    </span>
+
+                    <span class="language-chip">
+                        + More
+                    </span>
+
+                </div>
+
+
+                <div class="input-hint">
+
+                    FinAssist AI can make mistakes.
+                    Verify important financial decisions with your bank.
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script>
+
+    const input =
+        document.getElementById("questionInput");
+
+    const messages =
+        document.getElementById("messages");
+
+    const welcome =
+        document.getElementById("welcome");
+
+    const typing =
+        document.getElementById("typing");
+
+    const sendButton =
+        document.getElementById("sendButton");
+
+
+    /* =========================
+       SELECTED LANGUAGE
+    ========================== */
+
+    let selectedLanguage = "english";
+
+
+    /* =========================
+       ENTER
+    ========================== */
+
+    input.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                askQuestion();
+
+            }
+
+        }
+    );
+
+
+    /* =========================
+       LANGUAGE MENU
+    ========================== */
+
+    function toggleLanguageMenu() {
+
+        document
+            .getElementById("languageMenu")
+            .classList.toggle("show");
+
+    }
+
+
+    /* =========================
+       SELECT LANGUAGE
+    ========================== */
+
+    function selectLanguage(
+        language,
+        flag,
+        name
+    ) {
+
+        selectedLanguage = language;
+
+
+        document.getElementById(
+            "languageFlag"
+        ).textContent = flag;
+
+
+        document.getElementById(
+            "languageName"
+        ).textContent = name;
+
+
+        document
+            .getElementById("languageMenu")
+            .classList.remove("show");
+
+
+        /*
+         * This currently changes the UI
+         * language preference.
+         *
+         * Your backend continues to detect
+         * the actual language of the question.
+         */
+
+        const placeholders = {
+
+            english:
+                "Ask FinAssist anything...",
+
+            hindi:
+                "FinAssist से कुछ भी पूछें...",
+
+            kannada:
+                "FinAssist ಅನ್ನು ಏನು ಬೇಕಾದರೂ ಕೇಳಿ...",
+
+            tamil:
+                "FinAssist-ஐ எதையும் கேளுங்கள்..."
+
+        };
+
+
+        input.placeholder =
+            placeholders[language] ||
+            placeholders.english;
+
+    }
+
+
+    /* =========================
+       CLOSE LANGUAGE MENU
+       WHEN CLICKING OUTSIDE
+    ========================== */
+
+    document.addEventListener(
+        "click",
+        function(event) {
+
+            const selector =
+                document.querySelector(
+                    ".language-selector"
+                );
+
+            if (
+                selector &&
+                !selector.contains(event.target)
+            ) {
+
+                document
+                    .getElementById("languageMenu")
+                    .classList.remove("show");
+
+            }
+
+        }
+    );
+
+
+    /* =========================
+       QUICK ASK
+    ========================== */
+
+    function quickAsk(question) {
+
+        input.value = question;
+
+        askQuestion();
+
+        document
+            .getElementById("sidebar")
+            .classList.remove("open");
+
+    }
+
+
+    /* =========================
+       ASK QUESTION
+    ========================== */
+
+    async function askQuestion() {
+
+        const question =
+            input.value.trim();
+
+
+        if (!question) {
+            return;
+        }
+
+
+        welcome.style.display =
+            "none";
+
+
+        messages.style.display =
+            "flex";
+
+
+        addUserMessage(question);
+
+
+        input.value = "";
+
+
+        sendButton.disabled = true;
+
+
+        typing.style.display =
+            "flex";
+
+
+        scrollToBottom();
+
+
+        try {
+
+            const response =
+                await fetch(
+                    "/ask/?question=" +
+                    encodeURIComponent(question)
+                );
+
+
+            const data =
+                await response.json();
+
+
+            typing.style.display =
+                "none";
+
+
+            if (!data.success) {
+
+                addBotMessage(
+                    "⚠️ " +
+                    (
+                        data.error ||
+                        "Something went wrong."
+                    )
+                );
+
+                return;
+            }
+
+
+            const answer =
+                data.answer ||
+                "I couldn't generate an answer.";
+
+
+            let extra = "";
+
+
+            const calculation =
+                data.calculation;
+
+
+            if (
+                calculation &&
+                typeof calculation === "object" &&
+                Object.keys(calculation).length > 0
+            ) {
+
+                extra =
+                    createCalculationCard(
+                        calculation,
+                        data.intent
+                    );
+
+            }
+
+
+            addBotMessage(
+                answer,
+                data.language,
+                data.intent,
+                extra
+            );
+
+
+        } catch (error) {
+
+            typing.style.display =
+                "none";
+
+
+            addBotMessage(
+                "⚠️ Unable to connect to the banking engine. Please make sure the Django server is running."
+            );
+
+
+            console.error(error);
+
+        } finally {
+
+            sendButton.disabled =
+                false;
+
+            input.focus();
+
+            scrollToBottom();
+
+        }
+
+    }
+
+
+    /* =========================
+       USER MESSAGE
+    ========================== */
+
+    function addUserMessage(text) {
+
+        const wrapper =
+            document.createElement("div");
+
+
+        wrapper.className =
+            "message user";
+
+
+        wrapper.innerHTML = `
+
+            <div>
+
+                <div class="bubble">
+
+                    ${escapeHtml(text)}
+
+                </div>
+
+                <div class="meta">
+                    You
+                </div>
+
+            </div>
+
+            <div class="avatar">
+                👤
+            </div>
+
+        `;
+
+
+        messages.appendChild(wrapper);
+
+
+        scrollToBottom();
+
+    }
+
+
+    /* =========================
+       BOT MESSAGE
+    ========================== */
+
+    function addBotMessage(
+        text,
+        language,
+        intent,
+        extra = ""
+    ) {
+
+        const wrapper =
+            document.createElement("div");
+
+
+        wrapper.className =
+            "message bot";
+
+
+        let meta = "";
+
+
+        if (language || intent) {
+
+            meta = `
+
+                <div class="meta">
+
+                    ${
+                        language
+                        ? "🌐 " +
+                          escapeHtml(language)
+                        : ""
+                    }
+
+                    ${
+                        intent
+                        ? " · ✦ " +
+                          escapeHtml(intent)
+                        : ""
+                    }
+
+                </div>
+
+            `;
+
+        }
+
+
+        wrapper.innerHTML = `
+
+            <div class="avatar">
+                🤖
+            </div>
+
+            <div>
+
+                <div class="bubble">
+
+                    ${formatAnswer(text)}
+
+                    ${extra}
+
+                </div>
+
+                ${meta}
+
+            </div>
+
+        `;
+
+
+        messages.appendChild(wrapper);
+
+
+        scrollToBottom();
+
+    }
+
+
+    /* =========================
+       CALCULATION CARD
+    ========================== */
+
+    function createCalculationCard(
+        calculation,
+        intent
+    ) {
+
+        if (!calculation) {
+            return "";
+        }
+
+
+        let html = `
+
+            <div class="result-card">
+
+                <div class="result-title">
+                    📊 Financial Estimate
+                </div>
+
+                <div class="result-grid">
+
+        `;
+
+
+        const labels = {
+
+            emi:
+                "Estimated EMI",
+
+            loan_amount:
+                "Loan Amount",
+
+            down_payment:
+                "Down Payment",
+
+            max_emi:
+                "Recommended EMI Limit",
+
+            monthly_income:
+                "Monthly Income",
+
+            house_price:
+                "Property Price",
+
+            future_value:
+                "Estimated Future Value",
+
+            invested_amount:
+                "Total Invested",
+
+            estimated_returns:
+                "Estimated Returns",
+
+            maturity_amount:
+                "Maturity Amount",
+
+            interest_earned:
+                "Interest Earned",
+
+            total_deposit:
+                "Total Deposit"
+
+        };
+
+
+        const preferredOrder = [
+
+            "monthly_income",
+            "house_price",
+            "down_payment",
+            "loan_amount",
+            "max_emi",
+            "emi",
+            "invested_amount",
+            "estimated_returns",
+            "future_value",
+            "total_deposit",
+            "interest_earned",
+            "maturity_amount"
+
+        ];
+
+
+        preferredOrder.forEach(
+            function(key) {
+
+                if (
+                    calculation[key] !==
+                    undefined &&
+                    calculation[key] !== null
+                ) {
+
+                    html += `
+
+                        <div class="result-item">
+
+                            <span>
+                                ${
+                                    labels[key] ||
+                                    prettify(key)
+                                }
+                            </span>
+
+                            <strong>
+                                ${
+                                    formatMoney(
+                                        calculation[key]
+                                    )
+                                }
+                            </strong>
+
+                        </div>
+
+                    `;
+
+                }
+
+            }
+        );
+
+
+        html += `
+                </div>
+        `;
+
+
+        if (
+            calculation.affordable !==
+            undefined
+        ) {
+
+            html += `
+
+                <div class="afford">
+
+                    ${
+                        calculation.affordable
+                        ? "✓ Estimated affordability looks within the assumed limit."
+                        : "⚠ The estimated EMI is above the assumed affordability limit."
+                    }
+
+                </div>
+
+            `;
+
+        }
+
+
+        html += `
+
+            </div>
+
+        `;
+
+
+        return html;
+
+    }
+
+
+    /* =========================
+       FORMAT ANSWER
+    ========================== */
+
+    function formatAnswer(text) {
+
+        if (!text) {
+            return "";
+        }
+
+
+        let safe =
+            escapeHtml(text);
+
+
+        safe = safe.replace(
+            /\*\*(.*?)\*\*/g,
+            "<strong>$1</strong>"
+        );
+
+
+        safe = safe.replace(
+            /\n/g,
+            "<br>"
+        );
+
+
+        return safe;
+
+    }
+
+
+    /* =========================
+       MONEY
+    ========================== */
+
+    function formatMoney(value) {
+
+        if (
+            typeof value !== "number" &&
+            typeof value !== "string"
+        ) {
+
+            return escapeHtml(
+                String(value)
+            );
+
+        }
+
+
+        const number =
+            Number(value);
+
+
+        if (isNaN(number)) {
+
+            return escapeHtml(
+                String(value)
+            );
+
+        }
+
+
+        if (
+            Math.abs(number) >= 1000
+        ) {
+
+            return "₹" +
+                number.toLocaleString(
+                    "en-IN",
+                    {
+                        maximumFractionDigits: 2
+                    }
+                );
+
+        }
+
+
+        return number.toLocaleString(
+            "en-IN",
+            {
+                maximumFractionDigits: 2
+            }
+        );
+
+    }
+
+
+    /* =========================
+       PRETTIFY
+    ========================== */
+
+    function prettify(text) {
+
+        return text
+            .replace(/_/g, " ")
+            .replace(
+                /\b\w/g,
+                function(letter) {
+                    return letter.toUpperCase();
+                }
+            );
+
+    }
+
+
+    /* =========================
+       ESCAPE HTML
+    ========================== */
+
+    function escapeHtml(text) {
+
+        const div =
+            document.createElement("div");
+
+
+        div.textContent =
+            String(text);
+
+
+        return div.innerHTML;
+
+    }
+
+
+    /* =========================
+       SCROLL
+    ========================== */
+
+    function scrollToBottom() {
+
+        setTimeout(
+            function() {
+
+                window.scrollTo({
+                    top:
+                        document.body.scrollHeight,
+                    behavior:
+                        "smooth"
+                });
+
+            },
+            50
+        );
+
+    }
+
+
+    /* =========================
+       NEW CHAT
+    ========================== */
+
+    function newChat() {
+
+        messages.innerHTML = "";
+
+        messages.style.display =
+            "none";
+
+        welcome.style.display =
+            "block";
+
+        input.value = "";
+
+        input.focus();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =========================
+       MOBILE SIDEBAR
+    ========================== */
+
+    function toggleSidebar() {
+
+        document
+            .getElementById("sidebar")
+            .classList.toggle("open");
+
+    }
+
+
+    /* =========================
+       HELP
+    ========================== */
+
+    function showHelp() {
+
+        welcome.style.display =
+            "none";
+
+        messages.style.display =
+            "flex";
+
+
+        addBotMessage(
+
+            "👋 Hi! I'm FinAssist AI. You can ask me about home loans, personal loans, SIP, FD, RD, insurance, KYC, UPI, cards, accounts and financial calculations. You can also ask in Hindi, Kannada or Tamil."
+
+        );
+
+    }
+
+
+    /* =========================
+       START
+    ========================== */
+
+    window.addEventListener(
+        "load",
+        function() {
+
+            input.focus();
+
+        }
+    );
+
+</script>
+
+</body>
+</html>
